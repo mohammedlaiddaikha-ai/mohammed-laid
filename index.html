@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mohammed Laid Daikha — Chemical Engineering Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --teal-50: #f0fdfa;
+      --teal-100: #ccfbf1;
+      --teal-300: #5eead4;
+      --teal-400: #2dd4bf;
+      --teal-600: #0d9488;
+      --teal-800: #065f46;
+      --teal-900: #042f2e;
+      --blue-50: #eff6ff;
+      --blue-100: #dbeafe;
+      --blue-400: #60a5fa;
+      --blue-600: #2563eb;
+      --slate-50: #f8fafc;
+      --slate-100: #f1f5f9;
+      --slate-200: #e2e8f0;
+      --slate-300: #cbd5e1;
+      --slate-400: #94a3b8;
+      --slate-500: #64748b;
+      --slate-600: #475569;
+      --slate-700: #334155;
+      --slate-800: #1e293b;
+      --slate-900: #0f172a;
+      --purple-400: #c084fc;
+      --emerald-400: #34d399;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--slate-50);
+      color: var(--slate-900);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Sora', sans-serif;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 50;
+      border-bottom: 1px solid var(--slate-200);
+    }
+    .nav-inner {
+      max-width: 1152px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav-logo {
+      font-family: 'Sora', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--slate-800);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+    }
+    .nav-logo i { color: var(--teal-600); }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--slate-600);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--teal-600); }
+
+    /* ── HERO ── */
+    #home {
+      padding: 10rem 1.5rem 6rem;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-blob-1 {
+      position: absolute;
+      top: -10%;
+      right: -10%;
+      width: 700px;
+      height: 700px;
+      background: var(--teal-50);
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.6;
+      z-index: 0;
+    }
+    .hero-blob-2 {
+      position: absolute;
+      bottom: -10%;
+      left: -10%;
+      width: 500px;
+      height: 500px;
+      background: var(--blue-50);
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.6;
+      z-index: 0;
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 860px; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      background: var(--teal-100);
+      color: var(--teal-800);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 2rem;
+    }
+    h1.hero-name {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 800;
+      color: var(--slate-900);
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 1.25rem;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, var(--teal-600), var(--blue-600));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: var(--slate-600);
+      max-width: 680px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.75;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+    }
+    .btn-primary {
+      padding: 0.9rem 2rem;
+      background: var(--slate-900);
+      color: white;
+      border: none;
+      border-radius: 0.5rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: var(--slate-700); transform: translateY(-1px); }
+    .btn-secondary {
+      padding: 0.9rem 2rem;
+      background: white;
+      color: var(--slate-900);
+      border: 1px solid var(--slate-200);
+      border-radius: 0.5rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .btn-secondary:hover { background: var(--slate-100); }
+    .bounce {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      color: var(--slate-400);
+      animation: bounce 1.5s infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(-10px); }
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 6rem 1.5rem; }
+    .section-inner { max-width: 1152px; margin: 0 auto; }
+    .section-header { text-align: center; margin-bottom: 4rem; }
+    .section-header h2 {
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      font-weight: 700;
+      color: var(--slate-900);
+      margin-bottom: 0.75rem;
+    }
+    .section-header p { font-size: 1.1rem; color: var(--slate-600); max-width: 520px; margin: 0 auto; }
+
+    /* ── EDUCATION ── */
+    #education { background: white; border-top: 1px solid var(--slate-100); border-bottom: 1px solid var(--slate-100); }
+    .edu-grid { display: grid; grid-template-columns: 1fr; gap: 3rem; }
+    @media (min-width: 768px) { .edu-grid { grid-template-columns: 5fr 7fr; align-items: start; } }
+    .edu-card {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-100);
+      border-radius: 1rem;
+      padding: 2rem;
+    }
+    .icon-box {
+      width: 3rem;
+      height: 3rem;
+      border-radius: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+    .icon-box.blue { background: var(--blue-100); color: var(--blue-600); }
+    .icon-box.teal { background: var(--teal-100); color: var(--teal-600); }
+    .edu-card h3 { font-size: 1.4rem; font-weight: 700; color: var(--slate-900); margin-bottom: 0.25rem; }
+    .edu-card .subtitle { font-size: 1rem; color: var(--blue-600); font-weight: 500; margin-bottom: 1.5rem; }
+    .gpa-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--slate-500); font-weight: 600; margin-bottom: 0.25rem; }
+    .gpa-value { font-size: 2.5rem; font-weight: 800; color: var(--slate-900); line-height: 1; margin-bottom: 1.5rem; }
+    .gpa-value span { font-size: 1.1rem; color: var(--slate-400); font-weight: 400; }
+    .lang-title { display: flex; align-items: center; gap: 0.5rem; font-weight: 600; color: var(--slate-700); margin-bottom: 0.75rem; }
+    .lang-list { list-style: none; padding-left: 1.75rem; space-y: 0.5rem; }
+    .lang-list li { color: var(--slate-600); margin-bottom: 0.3rem; }
+    .lang-list li strong { color: var(--slate-800); }
+    .competencies h3 { font-size: 1.4rem; font-weight: 700; color: var(--slate-900); margin-bottom: 1rem; }
+    .competencies p { color: var(--slate-600); font-size: 1.05rem; line-height: 1.75; margin-bottom: 2rem; }
+    .skill-item { display: flex; gap: 1rem; margin-bottom: 1.75rem; }
+    .skill-icon {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 50%;
+      background: var(--teal-100);
+      color: var(--teal-600);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .skill-item h4 { font-size: 1.1rem; font-weight: 600; color: var(--slate-900); margin-bottom: 0.25rem; }
+    .skill-item p { color: var(--slate-600); font-size: 0.95rem; }
+
+    /* ── PASSION ── */
+    #passion { background: var(--slate-900); color: white; position: relative; overflow: hidden; }
+    .passion-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 50%, rgba(13,148,136,0.15), transparent 60%);
+    }
+    .passion-grid { display: grid; grid-template-columns: 1fr; gap: 4rem; position: relative; z-index: 1; }
+    @media (min-width: 768px) { .passion-grid { grid-template-columns: 1fr 1fr; align-items: center; } }
+    .passion-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      background: rgba(13,148,136,0.2);
+      color: var(--teal-300);
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid rgba(13,148,136,0.3);
+      margin-bottom: 1.5rem;
+    }
+    .passion-text h2 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; line-height: 1.2; margin-bottom: 1.25rem; }
+    .passion-text h2 span { color: var(--teal-400); }
+    .passion-text p { color: #94a3b8; font-size: 1.05rem; line-height: 1.8; margin-bottom: 1.25rem; }
+    .passion-text p strong { color: white; }
+    .cards-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem; }
+    .feature-card {
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 1.25rem;
+      border-radius: 0.75rem;
+      background: rgba(255,255,255,0.05);
+      transition: background 0.2s;
+    }
+    .feature-card:hover { background: rgba(255,255,255,0.08); }
+    .feature-card .fc-icon { margin-bottom: 0.75rem; }
+    .feature-card h4 { font-size: 0.95rem; font-weight: 600; color: white; margin-bottom: 0.4rem; }
+    .feature-card p { font-size: 0.85rem; color: #94a3b8; line-height: 1.6; }
+    .passion-visual {
+      border-radius: 1rem;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: var(--slate-800);
+      height: 420px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .passion-visual-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?q=80&w=2070&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.15;
+      mix-blend-mode: luminosity;
+    }
+    .passion-visual-content { position: relative; z-index: 1; text-align: center; padding: 2rem; }
+    .passion-visual-content .big-icon { width: 6rem; height: 6rem; color: var(--teal-400); margin: 0 auto 1.5rem; opacity: 0.85; }
+    .passion-visual-content .label1 { font-size: 1rem; font-weight: 300; letter-spacing: 0.25em; text-transform: uppercase; color: #94a3b8; }
+    .passion-visual-content .label2 { font-size: 1.5rem; font-weight: 700; color: white; margin-top: 0.5rem; }
+
+    /* ── PROJECTS ── */
+    #projects { background: var(--slate-50); }
+    .projects-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; }
+    @media (min-width: 768px) { .projects-grid { grid-template-columns: 1fr 1fr; } }
+    .project-card {
+      background: white;
+      border: 1px solid var(--slate-200);
+      border-radius: 1rem;
+      padding: 2rem;
+      transition: box-shadow 0.2s, transform 0.15s;
+    }
+    .project-card:hover { box-shadow: 0 8px 30px rgba(0,0,0,0.08); transform: translateY(-2px); }
+    .project-card h3 { font-size: 1.4rem; font-weight: 700; color: var(--slate-900); margin-bottom: 0.5rem; }
+    .project-card h3 a { color: inherit; text-decoration: underline; text-decoration-color: var(--teal-400); text-underline-offset: 4px; transition: color 0.2s; }
+    .project-card h3 a:hover { color: var(--teal-600); }
+    .project-type { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 1rem; }
+    .project-type.teal { color: var(--teal-600); }
+    .project-type.blue { color: var(--blue-600); }
+    .project-card p { color: var(--slate-600); font-size: 0.95rem; line-height: 1.75; margin-bottom: 1.5rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .tag { padding: 0.25rem 0.75rem; background: var(--slate-100); color: var(--slate-600); font-size: 0.8rem; border-radius: 999px; }
+
+    /* ── CONTACT ── */
+    #contact { background: white; border-top: 1px solid var(--slate-100); }
+    #contact .section-inner { text-align: center; }
+    #contact h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 700; margin-bottom: 1rem; }
+    #contact > .section-inner > p { font-size: 1.15rem; color: var(--slate-600); max-width: 520px; margin: 0 auto 3rem; line-height: 1.75; }
+    .contact-box {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      padding: 2rem 2.5rem;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 1rem;
+    }
+    @media (min-width: 480px) { .contact-box { flex-direction: row; } }
+    .mail-icon-box {
+      width: 4rem;
+      height: 4rem;
+      background: var(--teal-100);
+      color: var(--teal-600);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .contact-info .label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--slate-500); font-weight: 600; margin-bottom: 0.25rem; }
+    .contact-info a { font-size: 1.25rem; font-weight: 700; color: var(--slate-900); text-decoration: none; transition: color 0.2s; font-family: 'Sora', sans-serif; }
+    .contact-info a:hover { color: var(--teal-600); }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 2rem 1.5rem;
+      text-align: center;
+      font-size: 0.875rem;
+      color: var(--slate-500);
+      background: var(--slate-50);
+      border-top: 1px solid var(--slate-200);
+    }
+
+    /* ── FADE-IN ANIMATION ── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── MOBILE NAV ── */
+    @media (max-width: 767px) {
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#home" class="nav-logo">
+        <i data-lucide="atom" style="width:22px;height:22px;"></i>
+        M.L. Daikha
+      </a>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#passion">Chemistry of Life</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="home">
+    <div class="hero-blob-1"></div>
+    <div class="hero-blob-2"></div>
+    <div class="hero-content fade-up">
+      <div class="badge">
+        <i data-lucide="flask-conical" style="width:14px;height:14px;"></i>
+        Aspiring Chemical Engineer
+      </div>
+      <h1 class="hero-name">Mohammed Laid <span class="gradient-text">Daikha</span></h1>
+      <p class="hero-sub">A highly motivated and ambitious student pursuing a Bachelor's in Chemical Engineering in Romania. Committed to scientific advancement and engineering biological systems to solve global challenges.</p>
+      <div class="btn-row">
+        <a href="#passion" class="btn-primary">
+          Discover My Vision <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+        </a>
+        <a href="#education" class="btn-secondary">View Academic Profile</a>
+      </div>
+    </div>
+    <div class="bounce">
+      <i data-lucide="chevron-down" style="width:32px;height:32px;"></i>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="section-inner">
+      <div class="section-header fade-up">
+        <h2>Academic Foundation</h2>
+        <p>A rigorous technical base preparing me for advanced engineering studies.</p>
+      </div>
+      <div class="edu-grid">
+        <div class="edu-card fade-up">
+          <div class="icon-box blue">
+            <i data-lucide="graduation-cap" style="width:24px;height:24px;"></i>
+          </div>
+          <h3>Baccalaureate Diploma</h3>
+          <div class="subtitle">Process Engineering</div>
+          <div class="gpa-label">GPA</div>
+          <div class="gpa-value">8.31<span>/10</span></div>
+          <div class="lang-title">
+            <i data-lucide="languages" style="width:18px;height:18px;color:var(--slate-400)"></i>
+            Linguistic Proficiency
+          </div>
+          <ul class="lang-list">
+            <li><strong>Arabic</strong> — Native</li>
+            <li><strong>English</strong> — Fluent</li>
+            <li><strong>French</strong> — Fluent</li>
+            <li><strong>Romanian</strong> — Basic</li>
+            <li><strong>Russian</strong> — Basic</li>
+          </ul>
+        </div>
+
+        <div class="competencies fade-up">
+          <h3>Core Technical Competencies</h3>
+          <p>My foundational studies in Process Engineering have equipped me with a robust analytical mindset and a deep understanding of core chemical engineering principles, ensuring my readiness for a demanding Bachelor's program.</p>
+          <div class="skill-item">
+            <div class="skill-icon"><i data-lucide="activity" style="width:20px;height:20px;"></i></div>
+            <div>
+              <h4>Material and Energy Balances</h4>
+              <p>Mastery of the fundamental conservation laws essential for analyzing and designing complex chemical processes.</p>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-icon"><i data-lucide="test-tube-diagonal" style="width:20px;height:20px;"></i></div>
+            <div>
+              <h4>Reactor Design</h4>
+              <p>Understanding the kinetics and thermodynamics required to conceptualize efficient chemical reactors.</p>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-icon"><i data-lucide="globe" style="width:20px;height:20px;"></i></div>
+            <div>
+              <h4>Industrial Processes</h4>
+              <p>Knowledge of large-scale manufacturing techniques, focusing on optimization, safety, and scalability.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PASSION -->
+  <section id="passion">
+    <div class="passion-bg"></div>
+    <div class="section-inner">
+      <div class="passion-grid">
+        <div class="passion-text fade-up">
+          <div class="passion-badge">
+            <i data-lucide="microscope" style="width:14px;height:14px;"></i>
+            Vision & Motivation
+          </div>
+          <h2>The Chemistry <br><span>of Life</span></h2>
+          <p>My deepest academic passion lies at the intersection of chemical engineering and biological systems. I am driven by the desire to understand, model, and engineer the fundamental processes of life.</p>
+          <p>By connecting core chemical engineering principles to <strong>Biochemical Engineering</strong> and <strong>Biotechnology</strong>, I aim to contribute to a future where engineering solves our most pressing biological challenges.</p>
+          <p>I have specifically chosen <strong>Romania</strong> as my ideal study destination due to its rapidly growing strength, academic excellence, and emerging innovations in <strong>pharmaceutical research</strong> and <strong>biochemical sciences</strong>. I am particularly inspired to contribute to:</p>
+          <div class="cards-grid">
+            <div class="feature-card">
+              <div class="fc-icon"><i data-lucide="shield" style="width:22px;height:22px;color:var(--teal-400)"></i></div>
+              <h4>Advanced Therapeutics</h4>
+              <p>Engineering virus-like particles for next-gen vaccines and targeted cancer delivery systems.</p>
+            </div>
+            <div class="feature-card">
+              <div class="fc-icon"><i data-lucide="layers" style="width:22px;height:22px;color:var(--blue-400)"></i></div>
+              <h4>Tissue Engineering</h4>
+              <p>Developing innovative hydrogels for tissue scaffolding and human organ replacements.</p>
+            </div>
+            <div class="feature-card">
+              <div class="fc-icon"><i data-lucide="dna" style="width:22px;height:22px;color:var(--purple-400)"></i></div>
+              <h4>Cellular Biophysics</h4>
+              <p>Modeling DNA processes and protein self-assembly to understand aging and disease progression.</p>
+            </div>
+            <div class="feature-card">
+              <div class="fc-icon"><i data-lucide="cpu" style="width:22px;height:22px;color:var(--emerald-400)"></i></div>
+              <h4>Biosensors & Diagnostics</h4>
+              <p>Designing flexible organic electronics and sensor arrays for early disease detection.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="passion-visual fade-up">
+          <div class="passion-visual-bg"></div>
+          <div class="passion-visual-content">
+            <div class="big-icon">
+              <i data-lucide="flask-conical" style="width:96px;height:96px;color:var(--teal-400);opacity:0.85;"></i>
+            </div>
+            <div class="label1">Engineering</div>
+            <div class="label2">Biological Systems</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-inner">
+      <div class="section-header fade-up">
+        <h2>Conceptual Projects & Analysis</h2>
+        <p>Demonstrating analytical thinking and the application of engineering principles to real-world challenges.</p>
+      </div>
+      <div class="projects-grid">
+        <div class="project-card fade-up">
+          <div class="icon-box teal">
+            <i data-lucide="leaf" style="width:24px;height:24px;"></i>
+          </div>
+          <h3><a href="https://ais-dev-w6daqpptv22x3c456crffc-178803097479.europe-west2.run.app" target="_blank" rel="noopener noreferrer">Sustainable Bio-reactor Design</a></h3>
+          <div class="project-type teal">Conceptual Study</div>
+          <p>A theoretical framework for designing a bio-reactor optimized for the efficient production of eco-friendly biochemicals. This concept applies principles of mass transfer, fluid dynamics, and reactor kinetics to maximize yield while minimizing environmental impact.</p>
+          <div class="tags">
+            <span class="tag">Mass Transfer</span>
+            <span class="tag">Sustainability</span>
+            <span class="tag">Kinetics</span>
+          </div>
+        </div>
+
+        <div class="project-card fade-up">
+          <div class="icon-box blue">
+            <i data-lucide="activity" style="width:24px;height:24px;"></i>
+          </div>
+          <h3><a href="https://ais-pre-yimoz6jlmsovneccnolsxe-178803097479.europe-west2.run.app" target="_blank" rel="noopener noreferrer">Industrial Process Optimization</a></h3>
+          <div class="project-type blue">Healthcare Innovation</div>
+          <p>An analytical proposal for optimizing a pharmaceutical manufacturing process. The focus is on reducing chemical waste and improving energy efficiency through rigorous material and energy balance calculations, highlighting a commitment to sustainable medicine.</p>
+          <div class="tags">
+            <span class="tag">Energy Balances</span>
+            <span class="tag">Optimization</span>
+            <span class="tag">Healthcare</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-inner">
+      <h2>Ready for the Next Step</h2>
+      <p>I am eager to bring my dedication, analytical skills, and forward-thinking mindset to a rigorous Bachelor's program in Chemical Engineering in Romania.</p>
+      <div class="contact-box">
+        <div class="mail-icon-box">
+          <i data-lucide="mail" style="width:32px;height:32px;"></i>
+        </div>
+        <div class="contact-info">
+          <div class="label">Get in Touch</div>
+          <a href="mailto:daikhamohammedlaid@gmail.com">daikhamohammedlaid@gmail.com</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© <span id="year"></span> Mohammed Laid Daikha. Scholarship Application Portfolio.</p>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
